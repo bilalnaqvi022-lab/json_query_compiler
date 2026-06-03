@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JQL Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        /* small safety styles in case missing CSS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px;
+            border: 1px solid #333;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .empty {
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- LEFT PANEL -->
+    <div class="panel left">
+
+        <div class="title">JQL Studio</div>
+
+        <form method="POST">
+            <textarea name="query" placeholder="Write your JQL query...">{{ query }}</textarea>
+            <button type="submit">Run Query ▶</button>
+        </form>
+
+        <!-- HISTORY -->
+        <div class="history">
+            <h3>History</h3>
+            {% for q in history %}
+                <div class="history-item" onclick="setQuery('{{ q }}')">
+                    {{ q }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- SAMPLES -->
+        <div class="samples">
+            <h3>Sample Queries</h3>
+
+            {% for s in samples %}
+                <div class="sample-item" onclick="setQuery('{{ s }}')">
+                    {{ s }}
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="panel right">
+
+        <div class="title">Results</div>
+
+        <div class="result-box">
+
+            {% if result is string %}
+
+                <div class="error">{{ result }}</div>
+
+            {% elif result and result[0] is mapping %}
+
+                <table>
+                    <thead>
+                        <tr>
+                            {% for col in columns %}
+                                <th>{{ col }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in result %}
+                            <tr>
+                                {% for col in columns %}
+                                    <td>{{ row[col] }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            {% else %}
+
+                <div class="empty">No results found</div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function setQuery(value) {
+    document.querySelector("textarea").value = value;
+}
+</script>
+
+</body>
+</html>

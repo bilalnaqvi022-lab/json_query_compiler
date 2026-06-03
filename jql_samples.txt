@@ -1,0 +1,86 @@
+from pathlib import Path
+
+content = """JQL SAMPLE QUERIES
+====================
+
+BASIC QUERIES
+-------------
+GET users
+GET products
+GET orders
+
+FILTERING (WHERE)
+------------------
+GET users WHERE age > 20
+GET users WHERE age >= 18
+GET users WHERE city == "London"
+GET users WHERE city != "Paris"
+
+MULTI-CONDITION FILTERS
+------------------------
+GET users WHERE age > 20 AND city == "London"
+GET users WHERE age > 25 OR city == "Dubai"
+GET users WHERE NOT city == "Paris"
+
+SELECT COLUMNS
+--------------
+GET users SELECT name, age
+GET users SELECT name, city, age
+GET products SELECT name, price, rating
+
+SORTING
+-------
+GET users ORDER BY age ASC
+GET users ORDER BY age DESC
+GET products ORDER BY price DESC
+
+LIMIT
+-----
+GET users ORDER BY age DESC LIMIT 3
+GET products ORDER BY rating DESC LIMIT 5
+
+ADVANCED OPERATORS
+------------------
+
+IN
+GET users WHERE city IN ("London", "Dubai", "Paris")
+
+BETWEEN
+GET users WHERE age BETWEEN 20 AND 30
+
+CONTAINS
+GET users WHERE email CONTAINS "gmail"
+
+LIKE
+GET users WHERE email LIKE "%london%"
+
+AGGREGATES
+----------
+COUNT users
+COUNT users WHERE age > 18
+AVG users.age
+SUM orders.total
+MAX products.price
+MIN products.price
+
+COMBINED QUERIES
+----------------
+GET users SELECT name, age WHERE age > 18 ORDER BY age DESC
+
+GET users SELECT name, city WHERE city IN ("London", "Dubai") AND age > 20
+
+GET products SELECT name, price WHERE rating >= 4.5 ORDER BY price DESC LIMIT 5
+
+STRESS TEST
+-----------
+GET users WHERE age > 10 AND age < 60 AND city != "Berlin"
+
+GET products WHERE rating > 3 AND price > 100 ORDER BY rating DESC LIMIT 10
+
+GET users SELECT name, age, city ORDER BY age DESC LIMIT 50
+"""
+
+file_path = Path("/mnt/data/jql_samples.txt")
+file_path.write_text(content)
+
+file_path.name

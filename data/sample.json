@@ -1,0 +1,38 @@
+{
+  "users": [
+    {"id": 1,  "name": "Bilal",  "age": 25, "city": "London",   "email": "bilal@example.com",  "score": 88.5, "active": true,  "address": {"zip": "EC1A",  "street": "Baker St"}},
+    {"id": 2,  "name": "Ahmad",  "age": 17, "city": "Paris",    "email": "ahmad@example.com",  "score": 72.0, "active": true,  "address": {"zip": "75001", "street": "Rue de Rivoli"}},
+    {"id": 3,  "name": "Adeel",  "age": 30, "city": "London",   "email": "adeel@example.com",  "score": 95.0, "active": false, "address": {"zip": "W1D",   "street": "Oxford St"}},
+    {"id": 4,  "name": "Dawood", "age": 22, "city": "New York", "email": "dawood@example.com", "score": 60.5, "active": true,  "address": {"zip": "10001", "street": "5th Ave"}},
+    {"id": 5,  "name": "Chohan", "age": 28, "city": "Berlin",   "email": "chohan@example.com", "score": 80.0, "active": true,  "address": {"zip": "10117", "street": "Unter den Linden"}},
+    {"id": 6,  "name": "Ali",    "age": 19, "city": "Paris",    "email": "ali@example.com",    "score": 55.0, "active": false, "address": {"zip": "75008", "street": "Champs-Elysees"}},
+    {"id": 7,  "name": "Sara",   "age": 35, "city": "London",   "email": "sara@example.com",   "score": 91.0, "active": true,  "address": {"zip": "SW7",   "street": "Kensington Rd"}},
+    {"id": 8,  "name": "Zara",   "age": 26, "city": "Dubai",    "email": "zara@example.com",   "score": 77.5, "active": true,  "address": {"zip": "00000", "street": "Sheikh Zayed Rd"}},
+    {"id": 9,  "name": "Omar",   "age": 31, "city": "Dubai",    "email": "omar@example.com",   "score": 83.0, "active": false, "address": {"zip": "00001", "street": "Jumeirah Rd"}},
+    {"id": 10, "name": "Hana",   "age": 24, "city": "Berlin",   "email": "hana@example.com",   "score": 68.0, "active": true,  "address": {"zip": "10178", "street": "Friedrichstr"}}
+  ],
+  "products": [
+    {"id": 1, "name": "Laptop Pro",    "category": "Electronics", "price": 1299.99, "stock": 50,  "rating": 4.7},
+    {"id": 2, "name": "Wireless Mouse","category": "Electronics", "price":   29.99, "stock": 200, "rating": 4.2},
+    {"id": 3, "name": "Desk Chair",    "category": "Furniture",   "price":  349.00, "stock": 30,  "rating": 4.5},
+    {"id": 4, "name": "Notebook",      "category": "Stationery",  "price":    4.99, "stock": 500, "rating": 4.0},
+    {"id": 5, "name": "USB Hub",       "category": "Electronics", "price":   49.99, "stock": 150, "rating": 4.3},
+    {"id": 6, "name": "Monitor 4K",    "category": "Electronics", "price":  799.99, "stock": 40,  "rating": 4.8},
+    {"id": 7, "name": "Standing Desk", "category": "Furniture",   "price":  699.00, "stock": 15,  "rating": 4.6},
+    {"id": 8, "name": "Pen Set",       "category": "Stationery",  "price":    9.99, "stock": 300, "rating": 3.9},
+    {"id": 9, "name": "Webcam HD",     "category": "Electronics", "price":   89.99, "stock": 75,  "rating": 4.1},
+    {"id":10, "name": "Bookshelf",     "category": "Furniture",   "price":  229.00, "stock": 20,  "rating": 4.4}
+  ],
+  "orders": [
+    {"id": 1, "user_id": 1, "product_id": 1, "quantity": 1, "total": 1299.99, "status": "delivered"},
+    {"id": 2, "user_id": 3, "product_id": 3, "quantity": 2, "total":  698.00, "status": "delivered"},
+    {"id": 3, "user_id": 2, "product_id": 4, "quantity": 5, "total":   24.95, "status": "pending"},
+    {"id": 4, "user_id": 5, "product_id": 6, "quantity": 1, "total":  799.99, "status": "shipped"},
+    {"id": 5, "user_id": 1, "product_id": 2, "quantity": 2, "total":   59.98, "status": "delivered"},
+    {"id": 6, "user_id": 8, "product_id": 7, "quantity": 1, "total":  699.00, "status": "pending"},
+    {"id": 7, "user_id": 4, "product_id": 5, "quantity": 3, "total":  149.97, "status": "shipped"},
+    {"id": 8, "user_id": 7, "product_id": 6, "quantity": 2, "total": 1599.98, "status": "delivered"},
+    {"id": 9, "user_id": 9, "product_id": 9, "quantity": 1, "total":   89.99, "status": "pending"},
+    {"id":10, "user_id": 6, "product_id": 8, "quantity": 4, "total":   39.96, "status": "delivered"}
+  ]
+}
